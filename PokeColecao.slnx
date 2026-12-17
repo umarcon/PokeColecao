@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PokeColecao.Cli/PokeColecao.Cli.csproj" />
+    <Project Path="src/PokeColecao.Core/PokeColecao.Core.csproj" />
+    <Project Path="src/PokeColecao.Infrastructure/PokeColecao.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/testes/">
+    <Project Path="testes/PokeColecao.Core.Tests/PokeColecao.Core.Tests.csproj" />
+  </Folder>
+</Solution>
