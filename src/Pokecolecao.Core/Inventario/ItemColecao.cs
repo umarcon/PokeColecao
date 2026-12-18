@@ -4,7 +4,7 @@ using System.Text;
 
 using PokeColecao.Core.Cartas;
 
-namespace PokeColecao.Core.Colecao
+namespace PokeColecao.Core.Inventario
 {
     public class ItemColecao
     {
