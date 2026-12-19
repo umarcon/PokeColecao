@@ -21,7 +21,7 @@ namespace PokeColecao.Core.Inventario
                 throw new ArgumentException("O id da carta é obrigatório.", nameof(idCarta));
 
             // Validação 2: variante precisa ser exatamente uma
-            if (!EhVarianteUnica(variante))
+            if (!variante.EhUnica())
                 throw new ArgumentException("Informe exatamente uma variante.", nameof(variante));
 
             // Validação 3: quantidade precisa ser >= 1
@@ -32,12 +32,6 @@ namespace PokeColecao.Core.Inventario
             Variante = variante;
             Quantidade = quantidade;
             AdicionadoEm = DateTimeOffset.UtcNow;
-        }
-
-        private static bool EhVarianteUnica(Variante v)
-        {
-            int valor = (int)v;
-            return valor != 0 && (valor & (valor - 1)) == 0;
         }
     }
 }
