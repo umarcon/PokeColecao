@@ -26,6 +26,8 @@ namespace PokeColecao.Infrastructure.TcgDex
         public TcgPlayerVarianteDto? ReverseHolofoil { get; set; }
 
         public TcgPlayerVarianteDto? Holofoil { get; set; }
+
+        public TcgPlayerVarianteDto? Promo { get; set; }
     }
 
     // Nível 4: dentro de "normal", "reverse-holofoil" etc.
