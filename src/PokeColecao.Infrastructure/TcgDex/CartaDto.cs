@@ -7,6 +7,7 @@ namespace PokeColecao.Infrastructure.TcgDex
     {
         public string Id { get; set; } = "";
         public PricingDto? Pricing { get; set; }
+        public VariantsDto? Variants { get; set; }
     }
 
     // Nível 2: o bloco "pricing"
@@ -44,5 +45,12 @@ namespace PokeColecao.Infrastructure.TcgDex
 
         [JsonPropertyName("trend-holo")]
         public decimal? TrendHolo { get; set; }
+    }
+
+    public class VariantsDto
+    {
+        public bool Normal { get; set; }
+        public bool Reverse { get; set; }
+        public bool Holo { get; set; }
     }
 }

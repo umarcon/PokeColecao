@@ -1,17 +1,26 @@
-﻿using PokeColecao.Infrastructure.TcgDex;
+﻿using PokeColecao.Core.Cartas;
+using PokeColecao.Core.Precos;
+using PokeColecao.Infrastructure.TcgDex;
 
 var http = new HttpClient
 {
     BaseAddress = new Uri("https://api.tcgdex.net/")
 };
 
-var provider = new TcgDexExpansaoProvider(http);
+var precoProvider = new TcgDexPriceProvider(http);
 
-var expansoes = await provider.ObterExpansoesAsync();
+var normal = await precoProvider.ObterPrecoAsync("me06-001", Variante.Normal);
+var reverse = await precoProvider.ObterPrecoAsync("me06-001", Variante.Reverse);
+var holo = await precoProvider.ObterPrecoAsync("me06-001", Variante.Holo);
 
-Console.WriteLine($"Total de expansões: {expansoes.Count}");
+Console.WriteLine($"Normal:  {Formatar(normal)}");
+Console.WriteLine($"Reverse: {Formatar(reverse)}");
+Console.WriteLine($"Holo:    {Formatar(holo)}");
 
-foreach (var e in expansoes.TakeLast(5))
+static string Formatar(PrecoCarta? preco)
 {
-    Console.WriteLine($"{e.Id} - {e.Nome} ({e.TotalOficial}/{e.TotalComSecretas})");
+    if (preco is null)
+        return "sem preço";
+
+    return $"{preco.Valor} {preco.Moeda} ({preco.Fonte})";
 }

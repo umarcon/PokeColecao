@@ -21,6 +21,9 @@ namespace PokeColecao.Infrastructure.TcgDex
 
             var carta = await _http.GetFromJsonAsync<CartaDto>($"v2/pt/cards/{idCarta}", cancellationToken);
 
+            if (!VarianteExiste(carta, variante))
+                return null;
+
             // 1) Principal: TCGPlayer
             var tcg = carta?.Pricing?.Tcgplayer;
             if (tcg is not null)
@@ -74,6 +77,29 @@ namespace PokeColecao.Infrastructure.TcgDex
 
                 default:
                     return null;
+            }
+        }
+
+        private static bool VarianteExiste(CartaDto? carta, Variante variante)
+        {
+            var variantes = carta?.Variants;
+
+            if (variantes is null)
+                return true;
+
+            switch (variante)
+            {
+                case Variante.Normal:
+                    return variantes.Normal;
+
+                case Variante.Reverse:
+                    return variantes.Reverse;
+
+                case Variante.Holo:
+                    return variantes.Holo;
+
+                default:
+                    return false;
             }
         }
     }
