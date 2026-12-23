@@ -17,6 +17,7 @@ var httpAwesome = new HttpClient
 
 var precoProvider = new TcgDexPriceProvider(httpTcgDex);
 var cotacaoProvider = new AwesomeApiCotacaoProvider(httpAwesome);
+var conversor = new ConversorPreco(cotacaoProvider);
 
 var brasil = new CultureInfo("pt-BR");
 
@@ -34,15 +35,13 @@ async Task Mostrar(string rotulo, Variante variante)
         return;
     }
 
-    var cotacao = await cotacaoProvider.ObterCotacaoEmReaisAsync(preco.Moeda);
+    var emReais = await conversor.ConverterParaReaisAsync(preco);
 
-    if (cotacao is null)
+    if (emReais is null)
     {
         Console.WriteLine($"{rotulo}: {preco.Valor} {preco.Moeda} (sem cotação)");
         return;
     }
 
-    var emReais = Math.Round(preco.Valor * cotacao.Value, 2);
-
-    Console.WriteLine($"{rotulo}: {emReais.ToString("C", brasil)}  ({preco.Valor} {preco.Moeda} x {cotacao.Value} - {preco.Fonte})");
+    Console.WriteLine($"{rotulo}: {emReais.Value.ToString("C", brasil)}  ({preco.Valor} {preco.Moeda} - {preco.Fonte})");
 }
